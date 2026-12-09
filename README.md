@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="twayst0 — AI Engineer. A glossy black-chrome wordmark floats above a moving perspective grid while a light sweeps across it.">
+  <img src="assets/hero.svg" width="100%" alt="twayst0 — AI Engineer. A glossy sky-blue balloon wordmark floats above drifting clouds.">
 </p>
 
 <p align="center">
-  <img src="assets/about.svg" width="100%" alt="whoami: AI Engineer — I build things that think. Focus: LLM agents and MCP tooling, real-time neural inference (C++ / HLSL / ONNX), AI-driven security automation. Next to it, an isometric stack of layers: data, model, agent, product.">
+  <img src="assets/about.svg" width="100%" alt="whoami: AI Engineer — I build things that think. Focus: LLM agents and MCP tooling, real-time neural inference (C++ / HLSL / ONNX), AI-driven security automation. Next to it, an isometric glass stack of layers: data, model, agent, product.">
 </p>
 
 <p align="center">

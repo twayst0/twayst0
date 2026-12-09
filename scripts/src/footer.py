@@ -1,34 +1,34 @@
 from svgtext import text_path
-from common import card_defs, card_open, card_close, orb
+from sky import sky_defs, frame_open, frame_close, cloud, drift, orb, NAVY, SLATE
 
-W, H = 1200, 170
-OUT = "/home/claude/profile/assets/footer.svg"
+W, H = 1200, 200
+OUT = "/home/claude/twayst0/assets/footer.svg"
 
-N = 13
+N = 9
 orbs = []
 for i in range(N):
     x = W / 2 + (i - (N - 1) / 2) * 34
-    r = 9 + 4 * (1 - abs(i - (N - 1) / 2) / ((N - 1) / 2))
-    b = i * 0.11
+    r = 8 + 4 * (1 - abs(i - (N - 1) / 2) / ((N - 1) / 2))
+    b = i * 0.12
     orbs.append(
         f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0;0 0" keyTimes="0;.18;.36;1" '
-        f'dur="2.6s" begin="{b:.2f}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;0 0 1 1"/>'
-        f'{orb(round(x, 1), 70, round(r, 1))}</g>'
+        f'dur="2.8s" begin="{b:.2f}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;0 0 1 1"/>'
+        f'{orb(round(x, 1), 62, round(r, 1))}</g>'
     )
-shadows = "".join(
-    f'<ellipse cx="{W/2 + (i - (N - 1) / 2) * 34:.1f}" cy="92" rx="10" ry="2.6" fill="#000" opacity=".9" filter="url(#soft)"/>'
-    for i in range(N)
-)
-msg_d, _ = text_path("mono400", "// end of transmission  ·  thanks for stopping by", 13, W / 2, 132, anchor="middle", kern=False)
+msg_d, _ = text_path("grotesk500", "thanks for stopping by", 15, W / 2, 112, tracking=0.08, anchor="middle")
+bank = "".join([cloud(80, 250, 440, 120, 101, density=.8), cloud(470, 262, 420, 100, 102, density=.8),
+                cloud(840, 252, 440, 118, 103, density=.8), cloud(1160, 258, 400, 110, 104, density=.8)])
+high = "".join([cloud(160, 70, 150, 40, 105, opacity=.6), cloud(1040, 60, 170, 42, 106, opacity=.6)])
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="thanks for stopping by">
 <title>thanks for stopping by</title>
-<defs>{card_defs(W, H)}</defs>
-{card_open(W, H)}
-  {shadows}
+<defs>{sky_defs(W, H, top="#c2e0ff", mid="#d7ebff", bottom="#eaf5ff")}</defs>
+{frame_open(W, H)}
+  {drift(high, W, 150)}
+  {drift(bank, W, 110)}
   {''.join(orbs)}
-  <path d="{msg_d}" fill="#6c6c75"/>
-{card_close(W, H)}
+  <path d="{msg_d}" fill="{NAVY}" fill-opacity=".8"/>
+{frame_close(W, H)}
 </svg>'''
 open(OUT, "w").write(svg)
 print("wrote", OUT, len(svg) // 1024, "KB")
